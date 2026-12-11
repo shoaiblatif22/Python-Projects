@@ -1,4 +1,4 @@
-# 50-Python-Projects-FastAPI-Roadmap
+# 30-Python-Projects-FastAPI-Roadmap
 
 Having been a Junior/Associate software engineer for nearly two years, this README will serve as a reflective diary for specializing as a python developer. This README will be updated with completed dates with commit references. Minimal AI will be used for this repo in order to prevent skills loss.
 
