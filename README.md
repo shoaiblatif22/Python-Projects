@@ -69,7 +69,7 @@ Project 26 — Complete E-Commerce Backend (FastAPI)
 - Cart, orders, inventory, JWT and admin endpoints.
 
 Project 27 — Payment Integration (Stripe Test Mode)
-- Webhooks and idempotent payment handling. A real-world, in-demand skill.
+- Webhooks and idempotent payment handling.
 
 Project 28 — API Gateway
 
