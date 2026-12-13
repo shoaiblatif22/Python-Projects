@@ -1,14 +1,17 @@
 
 
 
-class HabbitTracker():
+class HabbitTracker:
     """Class for Habbit"""
-    def __init__(self):
-        pass
+    def __init__(self, habbit: str, completed: bool):
+        self._habbit: str = habbit
+        self._completed: bool = completed
+        self._create_habbit = {}
 
     def create_habbit(self):
         """Create a Habbit"""
-        pass
+        self._create_habbit.update({self._habbit: self._completed})
+        return self._create_habbit
 
     def delete_habbit(self):
         """Delete a Habbit"""
@@ -22,7 +25,10 @@ class HabbitTracker():
         """Mark a habbit as incomplete"""
         pass
 
-    def main(self):
-        """Entrypoint"""
-        pass
+
+ht = HabbitTracker("Hello", True)
+ht1 = HabbitTracker("Hi", True)
+
+print(ht.create_habbit())
+print(ht1.create_habbit())
 
