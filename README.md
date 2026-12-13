@@ -1,6 +1,6 @@
 # 30-Python-Projects-FastAPI-Roadmap
 
-Having been a Junior/Associate software engineer for nearly two years, this README will serve as a reflective diary for specializing as a python developer. This README will be updated with completed dates with commit references. Minimal AI will be used for this repo in order to prevent skills loss.
+Having been a Junior/Associate software engineer for nearly two years, this README will serve as a reflective diary for specializing as a python developer. This README will be updated with completed dates with commit references. Minimal AI will be used for this repo in order to prevent skills loss. (Although AI was used to help generate the project ideas :))
 
 Project 1 — Habit Tracker (CLI App)
 
@@ -69,7 +69,7 @@ Project 26 — Complete E-Commerce Backend (FastAPI)
 - Cart, orders, inventory, JWT and admin endpoints.
 
 Project 27 — Payment Integration (Stripe Test Mode)
-- Webhooks and idempotent payment handling. A real-world, in-demand skill.
+- Webhooks and idempotent payment handling.
 
 Project 28 — API Gateway
 
