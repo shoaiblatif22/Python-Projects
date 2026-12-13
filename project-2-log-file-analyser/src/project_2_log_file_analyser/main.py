@@ -1,10 +1,20 @@
 import argparse
 
 
-class AnalyseLogFile:
+
+
+def analyse_log_file(file_path):
+    with open(file_path, 'r') as file:
+        for line in file:
+            print(line.strip())
+
+
+def main():
     parser = argparse.ArgumentParser(description='CLI')
     parser.add_argument('-f', '--file', help='Filename')
 
     args = parser.parse_args()
+    analyse_log_file(args.file)
 
-AnalyseLogFile()
+if __name__ == "__main__":
+    main()
