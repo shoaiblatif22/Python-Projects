@@ -2,13 +2,20 @@ import argparse
 import re
 
 
-def analyse_log_file(file_path, flag, timestamp):
-    with open(file_path, 'r') as file:
-        for line in file:
-            flag_match = not flag or re.search(rf'\s{flag}\s', line, re.I)
-            timestamp_match = not timestamp or line.startswith(timestamp)
-            if flag_match and timestamp_match:
-                print(line.strip())
+class AnalyseFile:
+    def __init__(self, file_path, log, timestamp):
+        self._file_path = file_path
+        self._log = log
+        self._timestamp = timestamp
+    
+
+    def analyse_log_file(self):
+        with open(self._file_path, 'r') as file:
+            for line in file:
+                flag_match = not self._log or re.search(rf'\s{self._log}\s', line, re.I)
+                timestamp_match = not self._timestamp or line.startswith(self._timestamp)
+                if flag_match and timestamp_match:
+                    print(line.strip())
 
 
 def main():
@@ -18,7 +25,8 @@ def main():
     parser.add_argument('-t', '--timestamp', help='Add in a specific timestamp, format YYYY-MM-DD')
 
     args = parser.parse_args()
-    analyse_log_file(args.file, args.log, args.timestamp)
+    alf = AnalyseFile(args.file, args.log, args.timestamp)
+    alf.analyse_log_file()
 
 
 if __name__ == "__main__":
