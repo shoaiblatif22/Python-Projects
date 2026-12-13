@@ -19,8 +19,6 @@ class HabbitTracker:
             del self._habbits[habbit]
             break
 
-
-
     def update_habbit_complete(self, habbit):
         """Mark a habbit as complete"""
         if habbit in self._habbits:
@@ -35,8 +33,8 @@ class HabbitTracker:
         else: 
             print("No habbit matching that name")
 
-
 def CLI():
+    """Entrypoint for CLI"""
     ht = HabbitTracker()
     while True:
         print("Welcome to the habbit tracker\nEnter a number for the following options\n1: Create a Habbit\n2: Show all habbits\n3: Mark habit as complete\n4: Delete a habbit\n5: Quit")
