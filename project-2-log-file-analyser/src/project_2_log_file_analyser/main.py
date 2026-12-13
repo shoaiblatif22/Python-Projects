@@ -1,12 +1,14 @@
 import argparse
-
+import re
 
 
 
 def analyse_log_file(file_path):
     with open(file_path, 'r') as file:
         for line in file:
-            print(line.strip())
+            if re.search(r'\sERROR\s', line, re.M|re.I):
+                print(line.strip())
+
 
 
 def main():
