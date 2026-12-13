@@ -3,6 +3,7 @@
 Having been a Junior/Associate software engineer for nearly two years, this README will serve as a reflective diary for specializing as a python developer. This README will be updated with completed dates with commit references
 
 Project 1 — Habit Tracker (CLI App)
+Completed 13/12/26 - [Commit](https://github.com/shoaiblatif22/Python-Projects/commit/f62e9fd0167537f9bcd38b3f155a1f12de0e59ccdb5377d4b8cb0c5ee2194274) 
 
 Project 2 — Log File Analyser
 
