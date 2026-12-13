@@ -3,16 +3,18 @@
 
 class HabbitTracker:
     """Class for Habbit"""
-    def __init__(self, habbit: str, completed: bool):
-        self._habbit: str = habbit
-        self._completed: bool = completed
-        self._create_habbit = []
+    def __init__(self):
+        self._habbits = []
 
-    def create_habbit(self):
+    def create_habbit(self, habbit, completed=False):
         """Create a Habbit"""
-        self._completed = False
-        self._create_habbit.append({self._habbit: self._completed})
-        return self._create_habbit
+        self._habbits.append({habbit: completed})
+
+    def show_all_habbits(self):
+        """Shows all habbits in list"""
+        for habbit in self._habbits:
+            print(habbit)
+            
 
     def delete_habbit(self):
         """Delete a Habbit"""
@@ -27,9 +29,27 @@ class HabbitTracker:
         pass
 
 
-ht = HabbitTracker("Hello", True)
-ht1 = HabbitTracker("Hi", True)
+def CLI():
+    ht = HabbitTracker()
+    while True:
+        print("Welcome to the habbit tracker\nEnter a number for the following options\n1: Create a Habbit\n2: Show all habbits\n3: Quit")
+        user_input = str(input(""))
+        match user_input:
+            case "1":
+                habbit = input("Name of habbit: ")
+                ht.create_habbit(habbit)
 
-print(ht.create_habbit())
-print(ht1.create_habbit())
+            case "2":
+                ht.show_all_habbits()
+            case "3":
+                print("You have quit, goodbye")
+                break
+            case _:
+                print("Enter 1 or 2")
+    
 
+        
+
+
+
+CLI()
