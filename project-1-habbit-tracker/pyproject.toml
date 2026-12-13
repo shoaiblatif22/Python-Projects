@@ -7,7 +7,9 @@ authors = [
     { name = "shoaib", email = "shoaiblatif11@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "pydantic>=2.14.4",
+]
 
 [project.scripts]
 project-1-habbit-tracker = "project_1_habbit_tracker:main"
