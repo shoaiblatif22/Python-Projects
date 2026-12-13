@@ -6,11 +6,12 @@ class HabbitTracker:
     def __init__(self, habbit: str, completed: bool):
         self._habbit: str = habbit
         self._completed: bool = completed
-        self._create_habbit = {}
+        self._create_habbit = []
 
     def create_habbit(self):
         """Create a Habbit"""
-        self._create_habbit.update({self._habbit: self._completed})
+        self._completed = False
+        self._create_habbit.append({self._habbit: self._completed})
         return self._create_habbit
 
     def delete_habbit(self):
