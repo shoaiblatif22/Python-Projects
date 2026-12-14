@@ -1,4 +1,6 @@
 import argparse
+from collections import Counter
+from datetime import datetime
 import re
 
 
@@ -17,29 +19,55 @@ class AnalyseFile:
     
 
     def analyse_log_file(self):
+        recorded_log_lines = []
+        malformed_log_lines = 0
+    
         with open(self._file_path, 'r', encoding='utf8') as file:
             for line in file:
                 match = self.LINE_RE.match(line)
                 if not match:
+                    malformed_log_lines += 1
                     continue
 
-                timestamp = match.group('timestamp')
-                level = match.group('level')
-                message = match.group('message')
+                record = match.groupdict()
 
-                if self._log and level != self._log.upper():
-                    continue
-                if self._timestamp and not timestamp.startswith(self._timestamp):
-                    continue
-                if self._keyword and not re.search(rf'\b{re.escape(self._keyword)}\b', message, re.I):
+                try:
+                    datetime.strptime(record['timestamp'], '%Y-%m-%d %H:%M:%S')
+                except ValueError:
+                    malformed_log_lines += 1
                     continue
 
-                print(line.strip())
-        return self
+                recorded_log_lines.append(record)
+                if self._matches(record):
+                    print(line.strip())
 
-    def create_file_summary(self, _alf):
-        for line in _alf:
-            print(line)
+        return recorded_log_lines, malformed_log_lines
+    
+    def _matches(self, record):
+        if self._log and record['level'] != self._log.upper():
+            return False
+        if self._timestamp and not record['timestamp'].startswith(self._timestamp):
+            return False
+        if self._keyword and not re.search(rf'\b{re.escape(self._keyword)}\b', record['message'], re.I):
+            return False
+        return True
+
+def create_file_summary(records, malformed):
+    print()
+    print(f"Lines read:  {len(records) + malformed}")
+    print(f"Parsed:      {len(records)}")
+    print(f"Malformed:   {malformed}")
+
+    if records:
+        timestamps = [record['timestamp'] for record in records]
+        print(f"First entry: {min(timestamps)}")
+        print(f"Last entry:  {max(timestamps)}")
+
+    print("Count per level:")
+    levels = Counter(record['level'] for record in records)
+    for level, count in levels.most_common():
+        print(f"  {level}: {count}")
+
 
 def main():
     parser = argparse.ArgumentParser(description='CLI')
@@ -50,8 +78,8 @@ def main():
 
     args = parser.parse_args()
     alf = AnalyseFile(args.file, args.log, args.timestamp, args.keyword)
-    a = alf.analyse_log_file()
-    alf.create_file_summary(a)
+    records, malformed = alf.analyse_log_file()
+    create_file_summary(records, malformed)
 
 
 if __name__ == "__main__":
