@@ -6,6 +6,7 @@ Project 1 — Habit Tracker (CLI App)
 Completed 13/12/26 - [Commit](https://github.com/shoaiblatif22/Python-Projects/commit/f62e9fd0167537f9bcd38b3f155a1f12de0e59ccdb5377d4b8cb0c5ee2194274) 
 
 Project 2 — Log File Analyser
+Completed 14/12/26 - [Commit](42dcf2aac1639a821285987ea7a0bb9da2416bf5b95299a3c5938ab416e3730e)
 
 Project 3 — Expense Manager
 
