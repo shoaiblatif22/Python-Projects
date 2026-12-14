@@ -13,6 +13,7 @@ class AnalyseFile:
         self._log = log
         self._timestamp = timestamp
         self._keyword = keyword
+        self._alf = self.analyse_log_file()
     
 
     def analyse_log_file(self):
@@ -34,6 +35,11 @@ class AnalyseFile:
                     continue
 
                 print(line.strip())
+        return self
+
+    def create_file_summary(self, _alf):
+        for line in _alf:
+            print(line)
 
 def main():
     parser = argparse.ArgumentParser(description='CLI')
@@ -44,7 +50,8 @@ def main():
 
     args = parser.parse_args()
     alf = AnalyseFile(args.file, args.log, args.timestamp, args.keyword)
-    alf.analyse_log_file()
+    a = alf.analyse_log_file()
+    alf.create_file_summary(a)
 
 
 if __name__ == "__main__":
